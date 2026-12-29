@@ -38,6 +38,9 @@ Status: **DRAFT**. Final only after the client approves.
 - Placing an order: row with the product, a cursor clicks Order, it turns to Ordered.
 - Quick previews: 480p is fine when the user asks to see it fast.
 
+- B-roll background (draft 7): deep teal stage, warm light, fine dots, slow specks. No stripes.
+- Motion: smooth curves and a smoothed camera path. Hold the full ARS branch long enough to read, then glide into the ARS card, which becomes the sales shot. No hard cut there.
+
 ## Reference: yo_creative_academy reel DhFcEglDS3w (user likes it)
 - 13-16 s, four points: one glass icon tile behind the head at a time. It pops from the right, holds, slides up and out left while the next one comes. Smooth, motion blur, soft glow. Good for lists such as content, marketing, editing, delivery.
 - 35-48 s, counter: cream panel drops in from the top (about a third of the frame) while the speaker moves down. The number counts 6, 92, 253, 300+ with ease in and out, lands, a light runs over it, a small star pops. Next number counts from the last one. Thin progress line under the panel.
@@ -49,7 +52,7 @@ Status: **DRAFT**. Final only after the client approves.
 - To do for the next clip: place the frame without the 232 px downward shift in full shots (the top edge gets stretched), and keep big words off the wall logo.
 
 ## Files
-`mkH.py` builds the current draft (it runs `mkA`, `mkC`, `mkE`, `mkF`, `mkG` in turn), `mixH.py` its sound. The sales number: `END`, `SUF`, `LABEL`, `SAMPLE` in `money.js`. Set `SAMPLE` to false only when the client gave a real number. `sales.js` holds the unused 3D bar and donut versions.
+`mkI.py` builds the current draft (it runs the earlier `mk*.py` in turn), `mixI.py` its sound. The sales number: `END`, `SUF`, `LABEL`, `SAMPLE` in `money.js`. Set `SAMPLE` to false only when the client gave a real number. `sales.js` holds the unused 3D bar and donut versions.
 
 ## Would improve the next version
 - Original ARS and AYYA logo files (PNG or SVG). The draft uses logos rebuilt from a 300 px image.
