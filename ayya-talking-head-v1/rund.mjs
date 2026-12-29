@@ -1,0 +1,9 @@
+import {createRequire} from 'module';const {chromium}=createRequire('/opt/node22/lib/node_modules/')('playwright');import http from 'http';import fs from 'fs';import {spawn} from 'child_process';
+const [,,mode,...a]=process.argv;const k=+(process.env.K||1),ns=+(process.env.NS||0);
+const srv=http.createServer((q,r)=>{const p='pub'+q.url.split('?')[0].replace(/\/$/,'/index.html');if(!fs.existsSync(p)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':p.endsWith('.js')?'text/javascript':p.endsWith('.html')?'text/html':'application/octet-stream'});fs.createReadStream(p).pipe(r)}).listen(0);
+const b=await chromium.launch({args:['--use-angle=swiftshader','--use-gl=angle','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const pg=await b.newPage();pg.on('pageerror',e=>{console.log('ERR',e.message);process.exit(1)});pg.on('console',m=>{if(m.type()=='error'&&!/404/.test(m.text()))console.log(m.text().slice(0,600))});
+await pg.goto(`http://localhost:${srv.address().port}/${process.env.PAGE}?k=${k}`);await pg.evaluate(()=>boot());
+const shot=async(t,q)=>{const s=await pg.evaluate(async([t,ns,q])=>{const n=await frame(t,ns);const b=await save(q);const u=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return[n,btoa(s)]},[t,ns,q]);return[s[0],Buffer.from(s[1],'base64')]};
+if(mode=='still'){let i=0;for(const t of a[0].split(',')){const t0=Date.now(),[n,j]=await shot(+t,.93);fs.writeFileSync(`${a[1]}_${String(i++).padStart(2,'0')}.jpg`,j);console.log(t,n,Date.now()-t0,'ms')}}
+else{const [s,e,o]=[+a[0],+a[1],a[2]];fs.mkdirSync(o,{recursive:true});for(let i=s;i<e;i++){const f=`${o}/${String(i).padStart(4,'0')}.jpg`;if(fs.existsSync(f))continue;const [n,j]=await shot(i/25,.98);fs.writeFileSync(f+'.t',j);fs.renameSync(f+'.t',f);if(i%10==0)console.log(i,n)}}
+await b.close();srv.close();
