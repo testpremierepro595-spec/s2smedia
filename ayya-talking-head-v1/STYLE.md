@@ -2,7 +2,7 @@
 
 Status: **DRAFT**. Final only after the client approves.
 
-## Who is who (never mix these up)
+## Who is who (for understanding only: never write "Distributor" or "Manufacturer" on screen)
 - **ARS** = steel **manufacturer**. Technical people, manpower and gifts are ARS's.
 - **AYYA Steel** = **distributor** of steel brands. It does not make steel.
 - Order flow: customer asks -> dealer buys -> it comes from the distributor (AYYA).
@@ -24,6 +24,8 @@ Status: **DRAFT**. Final only after the client approves.
 - Line icons draw themselves. The spoken card gets an orange ring, the others dim.
 - Sales: ARS tile rides a rising line over a bar chart, "New order" chips push it up. Approved look.
 - "Great sales": AYYA tile rides a glowing line behind the head.
+- Graphics above the speaker's head: once, at the start. After that use full-screen b-roll.
+- Lists (Technical, Manpower, Gifts): ARS on top, a branch runs down, the camera follows it one by one, items multiply. No speaker.
 - No steel rods as a chart, no characters. Motion graphics only.
 - Editing happens in chat with code, not in Invideo.
 
@@ -34,4 +36,4 @@ Status: **DRAFT**. Final only after the client approves.
 - Original ARS and AYYA logo files (PNG or SVG). The draft uses logos rebuilt from a 300 px image.
 - Real photos: dealer shop, godown, ARS team, gifts.
 - The music bed the user wants. The draft has voice and effects only.
-- Client answers: is the wall blur OK, are the role words Manufacturer / Distributor OK.
+- Client answer: is the wall blur OK.
