@@ -23,7 +23,8 @@ Status: **DRAFT**. Final only after the client approves.
 - Playfair Display Bold for key words, Poppins for small text. Words come from blur and rise, no typewriter.
 - Line icons draw themselves. The spoken card gets an orange ring, the others dim.
 - Sales: ARS tile rides a rising line over a bar chart, "New order" chips push it up. Approved look.
-- "Great sales": AYYA tile rides a glowing line behind the head.
+- Sales, newest (draft 3, user liked it): ARS logo on top, a running rupee counter with the chart under it, rupee notes rain down. The counter never stops on a figure, because no real sales number is known. Notes stay off the logo and the counter.
+- "We get / Greater / Sales" (draft 4, waiting for the user's view): speaker not shown, three 3D words slam in one by one, shaky hand-held camera, notes fall on the last word. Modelled on the user's Mangzo reel from memory of their description; the reel itself was not seen.
 - Graphics above the speaker's head: once, at the start. After that use full-screen b-roll.
 - Lists (Technical, Manpower, Gifts): ARS on top, a branch runs down, the camera follows it one by one, items multiply. No speaker.
 - No steel rods as a chart, no characters. Motion graphics only.
@@ -35,7 +36,7 @@ Status: **DRAFT**. Final only after the client approves.
 - To do for the next clip: place the frame without the 232 px downward shift in full shots (the top edge gets stretched), and keep big words off the wall logo.
 
 ## Files
-`mkC.py` builds the current draft (it runs `mkA.py` first). `sales.js` holds the unused 3D bar and donut versions.
+`mkF.py` builds the current draft (it runs `mkA`, `mkC`, `mkE` in turn), `mixF.py` its sound. `sales.js` holds the unused 3D bar and donut versions.
 
 ## Would improve the next version
 - Original ARS and AYYA logo files (PNG or SVG). The draft uses logos rebuilt from a 300 px image.
