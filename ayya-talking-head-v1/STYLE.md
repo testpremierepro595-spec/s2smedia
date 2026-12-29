@@ -18,7 +18,7 @@ Status: **DRAFT**. Final only after the client approves.
 - Do not repeat on a card what the text below already says.
 
 ## Style the user likes (version 1)
-- three.js, 1080x1920 layout, 25 fps. Never use anything from version 2.
+- three.js, 1080x1920 layout, 25 fps. Never use anything from the old rejected "version 2" (3D icon tiles). A new clip in this same style is what the user now calls version 2.
 - Palette: cream, orange #FF7A1A, teal #072B2A / #0A5A54. Change only if the client asks.
 - Playfair Display Bold for key words, Poppins for small text. Words come from blur and rise, no typewriter.
 - Line icons draw themselves. The spoken card gets an orange ring, the others dim.
@@ -29,6 +29,11 @@ Status: **DRAFT**. Final only after the client approves.
 - No steel rods as a chart, no characters. Motion graphics only.
 - Editing happens in chat with code, not in Invideo.
 
+## Wall behind the speaker (decided by the user)
+- No green grade and no blur. Keep the real room, the AYYA wall logo must be clearly visible.
+- `mkD.py` does this. Words on the bright wall are dark teal / orange, not white.
+- To do for the next clip: place the frame without the 232 px downward shift in full shots (the top edge gets stretched), and keep big words off the wall logo.
+
 ## Files
 `mkC.py` builds the current draft (it runs `mkA.py` first). `sales.js` holds the unused 3D bar and donut versions.
 
@@ -36,4 +41,3 @@ Status: **DRAFT**. Final only after the client approves.
 - Original ARS and AYYA logo files (PNG or SVG). The draft uses logos rebuilt from a 300 px image.
 - Real photos: dealer shop, godown, ARS team, gifts.
 - The music bed the user wants. The draft has voice and effects only.
-- Client answer: is the wall blur OK.
