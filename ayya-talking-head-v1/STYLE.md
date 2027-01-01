@@ -41,6 +41,11 @@ Status: **DRAFT**. Final only after the client approves.
 - B-roll background (draft 7): deep teal stage, warm light, fine dots, slow specks. No stripes.
 - Motion: smooth curves and a smoothed camera path. Hold the full ARS branch long enough to read, then glide into the ARS card, which becomes the sales shot. No hard cut there.
 
+## Draft 8: trial in the manner of render.rrush reel DhLYL_AT1T- (waiting for the user's view)
+- Animation ideas only, our own palette, fonts and layout. Built by `mkJ.py` + `talk.js`, sound `mixJ.py`, props `blender/props.py`. Draft 7 (`mkI.py`) stays as it is.
+- Speaker stays on screen. Real-looking props rise in front of him and he goes dim: TMT bundle, order row, customer-dealer-AYYA line that fills, gears, helmets, gifts, counter. A note covers the lens as the cut to the three words.
+- Real wall, no blur. Warm or teal glow only at the bottom, never over his face.
+
 ## Reference: yo_creative_academy reel DhFcEglDS3w (user likes it)
 - 13-16 s, four points: one glass icon tile behind the head at a time. It pops from the right, holds, slides up and out left while the next one comes. Smooth, motion blur, soft glow. Good for lists such as content, marketing, editing, delivery.
 - 35-48 s, counter: cream panel drops in from the top (about a third of the frame) while the speaker moves down. The number counts 6, 92, 253, 300+ with ease in and out, lands, a light runs over it, a small star pops. Next number counts from the last one. Thin progress line under the panel.

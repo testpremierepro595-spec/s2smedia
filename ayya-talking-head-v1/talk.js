@@ -1,0 +1,29 @@
+// ---------- version with the speaker on screen: props rise in front of him while he goes dim
+let OBJ={};
+function wipe(s,z){const m=nMesh(0,1);m.material.uniforms.f.value=0;m.renderOrder=60;s.add(m);return(u)=>{m.visible=u>-1&&u<1;m.position.set(-2.3*u,.35*u,z);m.rotation.z=1.45+.5*u;m.scale.setScalar(2.5);m.material.uniforms.d.value=.12}}
+function talk(){const s=full({}),sp=s.userData.sp,un=sp.un;un.sc.value=1.06;un.oy.value=0;sp.bg.position.z=-.001;sp.bg.scale.setScalar(1);
+ const pl=(w,h,map,n,o={})=>{const m=ord(new T.Mesh(new T.PlaneGeometry(w*U,h*U),new T.MeshBasicMaterial({map,transparent:true,depthTest:false,depthWrite:false,...o})),n);s.add(m);return m};
+ const gr=c=>cv(64,512,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,`rgba(${c},0)`);g.addColorStop(.42,`rgba(${c},.34)`);g.addColorStop(1,`rgba(${c},.95)`);x.fillStyle=g;x.fillRect(0,0,w,h)}),go=pl(1200,1150,gr('150,46,2'),6.5),gt=pl(1200,1150,gr('2,66,60'),6.5);for(const m of[go,gt])m.position.set(...at(540,1690,.04));
+ const halo=pl(1500,1300,cv(375,325,(x,w,h)=>{const g=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w*.46);g.addColorStop(0,'rgba(255,170,90,.60)');g.addColorStop(.45,'rgba(255,120,40,.16)');g.addColorStop(1,'rgba(255,120,40,0)');x.fillStyle=g;x.fillRect(0,0,w,h)}),7);
+ // one canvas per prop; the top edge is feathered so falling things do not appear from a hard line
+ const prop=(F,W_,Hh)=>{const t=cv(F[0].width,F[0].height),x=t.image.getContext('2d'),m=pl(W_,Hh,t,8);let l=-1;m.userData.f=i=>{i=Math.max(0,Math.min(F.length-1,i));if(i===l)return;l=i;const w=t.image.width,h=t.image.height;x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h);x.drawImage(F[i],0,0);x.globalCompositeOperation='destination-in';const g=x.createLinearGradient(0,0,0,h*.2);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,w,h);x.globalCompositeOperation='source-over';t.needsUpdate=true};return m};
+ const tm=prop(RB,1230,797),ob=[prop(OBJ.g,1120,728),prop(OBJ.h,1180,767),prop(OBJ.b,1200,780)],T1=[7.52,10.16,11.42,12.72];
+ // route: customer, dealer, AYYA on one filling line
+ const rt=cv(2160,600),rx=rt.image.getContext('2d'),rl=pl(1080,300,rt,8);rl.position.set(...at(540,1130,.10));const ND=[['person',190],['shop',540],['ayya',890]].map(([k,X],i)=>{const g=card(s,250,250,(x,w,h)=>{white(x,w,h);if(k=='ayya')img(x,IMG.ayya,w/2,h/2,200)},9+i*.4,k=='ayya'?{r:62}:{r:62,ic:[k,125,120,.86]});g.userData.X=X;return g});
+ const AR=card(s,560,300,(x,w,h)=>{white(x,w,h);img(x,IMG.ars,w/2,h/2,390)},12,{r:80});
+ // counter card with its chart, taken from the sales shot
+ const ss=sales(),SG=new T.Group();[...ss.children].forEach(c=>{if(c.renderOrder<=-19||c.isLight||(c.renderOrder>=6&&c.renderOrder<6.5))return;c.traverse(o=>{if(o.isMesh)o.renderOrder+=14});SG.add(c)});s.add(SG);const nb=notes(s,{n:16,order:11,z:[-.6,.4],x:1.7,t0:12.85,span:2.3,seed:61}),nf=notes(s,{n:8,order:30,z:[1.2,3.2],side:1.5,x:1.85,t0:12.95,span:2.1,seed:8}),wp=wipe(s,7.3);
+ s.userData.up=t=>{const W_=(a,b,i=.32,o=.28)=>pr(t,a,i,'s')*(1-pr(t,b,o,'s'));const dk=Math.max(W_(.05,1.85)*.62,W_(1.9,3.5)*.48,W_(3.45,6.1)*.46,W_(6.62,7.5)*.5,W_(7.45,12.72,.3,.05)*.66,W_(12.6,15.9)*.70);un.lit.value=.94-dk;
+  go.material.opacity=.20+.42*Math.max(W_(.05,1.9),W_(7.5,12.7),W_(6.5,7.5));gt.material.opacity=.55*Math.max(W_(2.0,6.1),W_(12.7,15.9));
+  // TMT bundle: builds up, then shrinks into the order row
+  {const q=pr(t,1.72,.5,'io'),i=Math.round(t*25);tm.visible=t<2.22;tm.userData.f(Math.min(50,i));tm.position.set(...at(lerp(540,236,q),lerp(1070,1190,q)+6*Math.sin(t*2),.12));tm.scale.setScalar(lerp(1,.19,q)*(1+.04*cl(t/1.7)));tm.material.opacity=cl(t*8)*(1-pr(t,2.10,.12,'s'))}
+  // route
+  {const a=pr(t,3.48,.5,'s'),o=1-pr(t,6.08,.3,'s'),f=pr(t,3.75,1.15,'s');rl.visible=a*o>.005;rl.material.opacity=a*o;if(rl.visible){rx.setTransform(2,0,0,2,0,0);rx.clearRect(0,0,1080,300);rx.lineCap='round';rx.lineWidth=20;rx.strokeStyle='rgba(255,255,255,.28)';rx.beginPath();rx.moveTo(190,150);rx.lineTo(890,150);rx.stroke();const X=190+700*f,g=rx.createLinearGradient(190,0,890,0);g.addColorStop(0,'#FFB36B');g.addColorStop(1,'#FF6A08');rx.strokeStyle=g;rx.shadowColor='rgba(255,122,26,.9)';rx.shadowBlur=40;rx.beginPath();rx.moveTo(190,150);rx.lineTo(X,150);rx.stroke();rx.shadowBlur=0;rt.needsUpdate=true}
+   ND.forEach((g,i)=>{const e=E.back(cl((t-3.46-i*.10)/.45)),on=i==0?1:pr(t,3.75+[0,.42,.98][i],.25,'s'),pk=i==2?on*(1+.0):on*(1-pr(t,4.75,.3,'s'));g.visible=e>.001&&o>0;place(g,g.userData.X,1130-16*pk+40*(1-e),.16+.02*i,Math.max(.001,e)*(i==2?lerp(.86,1.12,on):lerp(.86,.96,on)));lit(g,lerp(.30,1,on),o*cl(e*2));g.userData.ring(i==0?0:pr(t,3.75+[0,.42,.98][i],.45,'io'));g.userData.icon&&g.userData.icon(pr(t,3.55+i*.12,.6,'s'))})}
+  // ARS card, then it becomes the small tag over each strength
+  {const e=E.back(cl((t-6.55)/.5)),q=pr(t,7.34,.5,'io'),o=1-pr(t,12.62,.18,'s');AR.visible=e>.001&&o>0;place(AR,540,lerp(lerp(1700,1130,e),1428,q),lerp(.2,.3,q),lerp(1.12,.32,q));AR.rotation.set(0,lerp(-1.1,0,cl(e))+.05*Math.sin(t*2)*(1-q),0);lit(AR,1,o);AR.userData.ring(pr(t,6.8,.5,'io')*(1-q))}
+  ob.forEach((m,i)=>{const a=T1[i],b=T1[i+1],q=pr(t,b-.16,.24,'i');m.visible=t>a-.02&&q<1;if(!m.visible)return;m.userData.f(Math.round((t-a)*25));const d=cl((t-a)/(b-a));m.position.set(...at(540-760*q,1046-10*d+5*Math.sin(t*2),.14));m.scale.setScalar((.86+.06*d)*(1-.25*q));m.material.opacity=1-q});
+  {const k=ob.findIndex((m,i)=>t>T1[i]&&t<T1[i+1]),a=Math.max(W_(.15,1.75),W_(7.6,12.6));halo.visible=a>.01;halo.material.opacity=a*.24;halo.position.set(...at(540,1150,.06))}
+  // sales: the counter rises from below like a device on his desk
+  {const u=t-12.72,e=E.o(cl((t-12.62)/.62));SG.visible=t>12.6;if(SG.visible){ss.userData.up(Math.max(0,u));SG.scale.setScalar(.64);SG.position.set(0,lerp(-5.4,-.84,e)+.02*Math.sin(t*2),.1)}nb(t);nf(t)}
+  wp((t-15.68)/.34)};return s}
