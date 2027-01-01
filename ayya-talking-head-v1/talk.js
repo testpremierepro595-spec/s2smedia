@@ -25,5 +25,5 @@ function talk(){const s=full({}),sp=s.userData.sp,un=sp.un;un.sc.value=1.06;un.o
   ob.forEach((m,i)=>{const a=T1[i],b=T1[i+1],q=pr(t,b-.16,.24,'i');m.visible=t>a-.02&&q<1;if(!m.visible)return;m.userData.f(Math.round((t-a)*25));const d=cl((t-a)/(b-a));m.position.set(...at(540-760*q,1046-10*d+5*Math.sin(t*2),.14));m.scale.setScalar((.86+.06*d)*(1-.25*q));m.material.opacity=1-q});
   {const k=ob.findIndex((m,i)=>t>T1[i]&&t<T1[i+1]),a=Math.max(W_(.15,1.75),W_(7.6,12.6));halo.visible=a>.01;halo.material.opacity=a*.24;halo.position.set(...at(540,1150,.06))}
   // sales: the counter rises from below like a device on his desk
-  {const u=t-12.72,e=E.o(cl((t-12.62)/.62));SG.visible=t>12.6;if(SG.visible){ss.userData.up(Math.max(0,u));SG.scale.setScalar(.64);SG.position.set(0,lerp(-5.4,-.84,e)+.02*Math.sin(t*2),.1)}nb(t);nf(t)}
+  {const u=t-12.72,e=E.o(cl((t-12.62)/.62));SG.visible=t>12.6;if(SG.visible){ss.userData.up(Math.max(0,u));SG.scale.setScalar(.56);SG.position.set(0,lerp(-5.4,-1.06,e)+.02*Math.sin(t*2),.1)}nb(t);nf(t)}
   wp((t-15.68)/.34)};return s}

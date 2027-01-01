@@ -9,7 +9,7 @@ R("oy:{value:OY},","oy:{value:OY},sc:{value:SC_},")
 i=s.index("function choose()"); a="sp.un.rad.value=lerp(0,70,o);"; j=s.index(a,i); s=s[:j]+a+"sp.un.sc.value=lerp(1.06,SC_,o);sp.un.oy.value=lerp(0,OY,o);"+s[j+len(a):]
 R("hx=540+(hd(20.52+t)[0]-540)*SC_,hy=hd(20.52+t)[1]*SC_+OY+70;","sp.un.sc.value=lerp(1.06,SC_,o);sp.un.oy.value=lerp(0,OY,o);hx=540+(hd(20.52+t)[0]-540)*sp.un.sc.value;hy=hd(20.52+t)[1]*sp.un.sc.value+sp.un.oy.value+70;")
 # the speaker scene replaces everything between the first shot and the three words
-R("function orderUI(x,t){","function orderUI(x,t,cy=1440){"); R("cy=1440,ck=1.30","ck=1.30")
+R("function orderUI(x,t){","function orderUI(x,t,cy=1440){"); R("cy=1440,ck=1.30","ck=1.30");R("(t-2.12)/.3","(t-1.84)/.22")
 R("for(let i=0;i<4;i++){const t=new T.Texture(","for(const [k,n] of[['g',66],['h',36],['b',36]])OBJ[k]=await Promise.all(Array.from({length:n},async(_,i)=>createImageBitmap(await(await fetch('obj/'+k+String(i).padStart(3,'0')+'.png')).blob())));for(let i=0;i<4;i++){const t=new T.Texture(")
 R("// ---------- end: speaker",open('talk.js').read()+"\n// ---------- end: speaker")
 i=s.index("function build(){"); R("wd=words(),ou=outro()","wd=words(),ou=outro(),tk=talk()")
